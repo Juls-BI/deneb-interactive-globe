@@ -1,5 +1,10 @@
 # Deneb interactive globe
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-1F0C5E.svg)](LICENSE)
+![Power BI](https://img.shields.io/badge/Power%20BI-Deneb%20visual-0A8E98)
+![Vega](https://img.shields.io/badge/Vega-v5-1F0C5E)
+![No Azure Maps](https://img.shields.io/badge/Azure%20Maps-not%20needed-0A8E98)
+
 A reusable, zoomable interactive globe for Power BI, built with [Deneb](https://deneb-viz.github.io/) (Vega). No Azure Maps, no custom visual to install, and no external map files: the land outlines are inside the spec.
 
 ![Interactive globe preview](examples/interactive-globe.gif)
