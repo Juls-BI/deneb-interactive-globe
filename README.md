@@ -4,14 +4,14 @@ A reusable, zoomable interactive globe for Power BI, built with [Deneb](https://
 
 ![Interactive globe preview](examples/interactive-globe.gif)
 
-[Watch the full video](examples/interactive-globe.mp4) of the globe being dragged and zoomed in a Power BI report.
+[Watch the full video](examples/interactive-globe.mp4) of the globe being dragged, then zoomed in and out with the **Zoom in** and **Zoom out** buttons in a Power BI report.
 
 ## What it does
 
 - Plots any points from latitude and longitude on a globe you can turn and zoom.
 - Marker area shows a number (Size), and marker shape and colour show a group (Category), so colour never carries the meaning alone.
 - Hides points on the far side of the globe and counts how many are facing you.
-- Works with the keyboard as well as the mouse, and has on-screen Zoom in and Zoom out buttons.
+- Drag to turn it, and zoom with the **Zoom in** and **Zoom out** buttons (bottom right), the mouse wheel, double-click or the keyboard.
 - All text is 18 or larger, the legend sits top left, and the colours are easy to change in one place.
 
 ## Quick start
