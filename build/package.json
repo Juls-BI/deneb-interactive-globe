@@ -1,9 +1,0 @@
-{
-  "name": "deneb-interactive-globe-build",
-  "version": "1.0.0",
-  "private": true,
-  "type": "module",
-  "description": "Regenerates globe-spec.vega.json with the land outlines inlined.",
-  "scripts": { "build": "node build_spec.mjs" },
-  "dependencies": { "world-atlas": "^2.0.2" }
-}
