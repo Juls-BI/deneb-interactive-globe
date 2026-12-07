@@ -99,7 +99,7 @@
           "events": {
             "markname": "btn",
             "type": "click",
-            "filter": "datum.id === 'zin' || datum.id === 'zout'"
+            "filter": "event.item.datum.id === 'zin' || event.item.datum.id === 'zout'"
           },
           "update": "clamp(datum.id === 'zin' ? zoom * 1.5 : zoom / 1.5, 1, 12)"
         },
@@ -227,7 +227,7 @@
           "events": {
             "markname": "btn",
             "type": "click",
-            "filter": "datum.id === 'rl' || datum.id === 'rr'"
+            "filter": "event.item.datum.id === 'rl' || event.item.datum.id === 'rr'"
           },
           "update": "datum.id === 'rl' ? rotate0 + 15 / zoom : rotate0 - 15 / zoom"
         },
@@ -273,7 +273,7 @@
           "events": {
             "markname": "btn",
             "type": "click",
-            "filter": "datum.id === 'ru' || datum.id === 'rd'"
+            "filter": "event.item.datum.id === 'ru' || event.item.datum.id === 'rd'"
           },
           "update": "clamp(datum.id === 'ru' ? rotate1 - 15 / zoom : rotate1 + 15 / zoom, -85, 85)"
         },
