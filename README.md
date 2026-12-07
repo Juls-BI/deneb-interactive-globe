@@ -8,7 +8,7 @@ A reusable, zoomable interactive globe for Power BI, built with [Deneb](https://
 
 ![Interactive globe preview](examples/interactive-globe.gif)
 
-[Watch the full video](examples/interactive-globe.mp4) of the globe being turned with the arrow buttons and zoomed with the **Zoom in** and **Zoom out** buttons in a Power BI report.
+The globe being turned with the arrow buttons and zoomed with the **Zoom in** and **Zoom out** buttons in a Power BI report.
 
 ## What it does
 
