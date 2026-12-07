@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega/v5.json",
-  "description": "Interactive globe. Drag the globe to turn it, or use the four arrow buttons, scroll the mouse wheel or double-click to zoom in, use the arrow keys to rotate, plus and minus to zoom, and 0 to reset. Each marker is one point from the data. Marker area shows the Size field and marker shape and colour show the Category field.",
+  "description": "Interactive globe. Drag the globe to turn it, or click the four arrow buttons. Scroll the mouse wheel, double-click or click the Zoom in and Zoom out buttons to zoom. Each marker is one point from the data. Marker area shows the Size field and marker shape and colour show the Category field.",
   "background": "transparent",
   "autosize": {
     "type": "fit",

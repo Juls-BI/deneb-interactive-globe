@@ -15,7 +15,7 @@ A reusable, zoomable interactive globe for Power BI, built with [Deneb](https://
 - Plots any points from latitude and longitude on a globe you can turn and zoom.
 - Marker area shows a number (Size), and marker shape and colour show a group (Category), so colour never carries the meaning alone.
 - Hides points on the far side of the globe and counts how many are facing you.
-- Drag to turn it, or use the four on-screen arrow buttons or the arrow keys, so nothing depends on dragging. Zoom with the **Zoom in** and **Zoom out** buttons (bottom right), the mouse wheel, double-click or the keyboard.
+- Drag to turn it, or click the four on-screen arrow buttons, so nothing depends on dragging. Zoom with the **Zoom in** and **Zoom out** buttons (bottom right), the mouse wheel or double-click.
 - All text is 18 or larger, the legend sits top left, and the colours are easy to change in one place.
 
 ## Quick start
@@ -56,12 +56,13 @@ Check any colours you change against your own background. Each marker has a whit
 
 ## Controls
 
-| Action | Mouse | Keyboard |
-| --- | --- | --- |
-| Rotate | Drag, or the four arrow buttons (bottom right) | Arrow keys |
-| Zoom in | Scroll up, double-click, or the Zoom in button | `+` |
-| Zoom out | Scroll down, shift and double-click, or the Zoom out button | `-` |
-| Reset | | `0` |
+| Action | How |
+| --- | --- |
+| Rotate | Drag, or click the four arrow buttons (bottom right) |
+| Zoom in | Scroll up, double-click, or click the Zoom in button |
+| Zoom out | Scroll down, shift and double-click, or click the Zoom out button |
+
+The buttons give a click alternative to dragging (WCAG 2.2 criterion 2.5.7, Dragging Movements). They are not keyboard accessible: Deneb draws them inside the visual, where Power BI does not let you Tab to them. For keyboard users, pair the globe with a native Power BI control, such as a slicer on the same data.
 
 ## Try it with sample data
 
@@ -71,6 +72,7 @@ Check any colours you change against your own background. Each marker has a whit
 
 ## Limits
 
+- Keyboard access is not supported inside Deneb. Arrow-key, plus, minus and 0 handlers are in the spec, but they did not respond in Power BI.
 - Deneb blocks external files, so the land outlines are stored inside the spec, which makes it about 74 KB. If your visual feels slow, open an issue.
 - Points are drawn as markers and do not cross-filter other visuals.
 - There are no country borders. The land is one 1:110m outline.
