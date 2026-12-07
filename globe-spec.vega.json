@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega/v5.json",
-  "description": "Interactive globe. Drag the globe to turn it, scroll the mouse wheel or double-click to zoom in, use the arrow keys to rotate, plus and minus to zoom, and 0 to reset. Each marker is one point from the data. Marker area shows the Size field and marker shape and colour show the Category field.",
+  "description": "Interactive globe. Drag the globe to turn it, or use the four arrow buttons, scroll the mouse wheel or double-click to zoom in, use the arrow keys to rotate, plus and minus to zoom, and 0 to reset. Each marker is one point from the data. Marker area shows the Size field and marker shape and colour show the Category field.",
   "background": "transparent",
   "autosize": {
     "type": "fit",
@@ -98,7 +98,8 @@
         {
           "events": {
             "markname": "btn",
-            "type": "click"
+            "type": "click",
+            "filter": "datum.id === 'zin' || datum.id === 'zout'"
           },
           "update": "clamp(datum.id === 'zin' ? zoom * 1.5 : zoom / 1.5, 1, 12)"
         },
@@ -224,6 +225,14 @@
         },
         {
           "events": {
+            "markname": "btn",
+            "type": "click",
+            "filter": "datum.id === 'rl' || datum.id === 'rr'"
+          },
+          "update": "datum.id === 'rl' ? rotate0 + 15 / zoom : rotate0 - 15 / zoom"
+        },
+        {
+          "events": {
             "source": "window",
             "type": "keydown",
             "filter": "event.key === 'ArrowLeft'",
@@ -259,6 +268,14 @@
             "signal": "delta"
           },
           "update": "clamp(angles[1] - delta[1] * dragRate, -85, 85)"
+        },
+        {
+          "events": {
+            "markname": "btn",
+            "type": "click",
+            "filter": "datum.id === 'ru' || datum.id === 'rd'"
+          },
+          "update": "clamp(datum.id === 'ru' ? rotate1 - 15 / zoom : rotate1 + 15 / zoom, -85, 85)"
         },
         {
           "events": {
@@ -442,12 +459,50 @@
         {
           "id": "zin",
           "label": "Zoom in",
-          "i": 0
+          "aria": "Zoom in",
+          "dx": -100,
+          "dy": -58,
+          "w": 96
         },
         {
           "id": "zout",
           "label": "Zoom out",
-          "i": 1
+          "aria": "Zoom out",
+          "dx": -100,
+          "dy": -28,
+          "w": 96
+        },
+        {
+          "id": "ru",
+          "label": "↑",
+          "aria": "Rotate up",
+          "dx": -67,
+          "dy": -122,
+          "w": 30
+        },
+        {
+          "id": "rl",
+          "label": "←",
+          "aria": "Rotate left",
+          "dx": -100,
+          "dy": -92,
+          "w": 30
+        },
+        {
+          "id": "rd",
+          "label": "↓",
+          "aria": "Rotate down",
+          "dx": -67,
+          "dy": -92,
+          "w": 30
+        },
+        {
+          "id": "rr",
+          "label": "→",
+          "aria": "Rotate right",
+          "dx": -34,
+          "dy": -92,
+          "w": 30
         }
       ]
     }
@@ -748,13 +803,13 @@
       "encode": {
         "update": {
           "x": {
-            "signal": "width - 100"
+            "signal": "width + datum.dx"
           },
           "y": {
-            "signal": "height - 58 + datum.i * 30"
+            "signal": "height + datum.dy"
           },
           "width": {
-            "value": 96
+            "field": "w"
           },
           "height": {
             "value": 26
@@ -783,10 +838,10 @@
       "encode": {
         "update": {
           "x": {
-            "signal": "width - 100 + 48"
+            "signal": "width + datum.dx + datum.w / 2"
           },
           "y": {
-            "signal": "height - 58 + datum.i * 30 + 14"
+            "signal": "height + datum.dy + 14"
           },
           "align": {
             "value": "center"
@@ -819,13 +874,13 @@
       "encode": {
         "update": {
           "x": {
-            "signal": "width - 100"
+            "signal": "width + datum.dx"
           },
           "y": {
-            "signal": "height - 58 + datum.i * 30"
+            "signal": "height + datum.dy"
           },
           "width": {
-            "value": 96
+            "field": "w"
           },
           "height": {
             "value": 26
@@ -840,7 +895,7 @@
             "value": "pointer"
           },
           "description": {
-            "signal": "'Button: ' + datum.label"
+            "signal": "'Button: ' + datum.aria"
           }
         }
       }
